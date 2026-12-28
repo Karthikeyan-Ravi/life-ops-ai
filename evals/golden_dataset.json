@@ -1,0 +1,122 @@
+[
+  {
+    "id": "case_01",
+    "tag": "happy_path",
+    "input": "Alert: You spent £24.50 at TESCO EXPRESS NORTHAMPTON on 15 Dec 2026 using card ending 4412.",
+    "expected": {
+      "merchant": "Tesco Express Northampton",
+      "amount": 24.5,
+      "currency": "GBP",
+      "date": "2026-12-15",
+      "category": "Groceries"
+    }
+  },
+  {
+    "id": "case_02",
+    "tag": "partial_date",
+    "input": "I travelled from London to Coimbatore on Nov 7th on Air Arabia through Sharjah. The cost of the ticket was £610, paid with a card ending in 4412.",
+    "expected": {
+      "merchant": "Air Arabia",
+      "amount": 610.0,
+      "currency": "GBP",
+      "date": "2026-11-07",
+      "category": "Transport"
+    }
+  },
+  {
+    "id": "case_03",
+    "tag": "missing_date",
+    "input": "Paid $14.99 to Netflix for monthly subscription.",
+    "expected": {
+      "merchant": "Netflix",
+      "amount": 14.99,
+      "currency": "USD",
+      "date": null,
+      "category": "Utilities"
+    }
+  },
+  {
+    "id": "case_04",
+    "tag": "noisy_sms",
+    "input": "ICICI Bank Acct XX891 debited for Rs 1,450.00 on 02-Dec-26; SWIGGY INSTAMART credited. Avl Bal: Rs 42,100.50. Ref 992817.",
+    "expected": {
+      "merchant": "Swiggy Instamart",
+      "amount": 1450.0,
+      "currency": "INR",
+      "date": "2026-12-02",
+      "category": "Groceries"
+    }
+  },
+  {
+    "id": "case_05",
+    "tag": "noisy_sms",
+    "input": "Card ending 1029 used for £4.80 at PRET A MANGER LONDON on 18/12/2026. Remaining daily limit: £495.20.",
+    "expected": {
+      "merchant": "Pret A Manger",
+      "amount": 4.8,
+      "currency": "GBP",
+      "date": "2026-12-18",
+      "category": "Dining"
+    }
+  },
+  {
+    "id": "case_06",
+    "tag": "currency_and_category",
+    "input": "Bought a winter jacket from Uniqlo Oxford Street for 89.90 GBP on 10 Dec 2026.",
+    "expected": {
+      "merchant": "Uniqlo",
+      "amount": 89.9,
+      "currency": "GBP",
+      "date": "2026-12-10",
+      "category": "Shopping"
+    }
+  },
+  {
+    "id": "case_07",
+    "tag": "currency_and_category",
+    "input": "Uber trip to Milton Keynes Central station cost £18.40 on 2026-12-14.",
+    "expected": {
+      "merchant": "Uber",
+      "amount": 18.4,
+      "currency": "GBP",
+      "date": "2026-12-14",
+      "category": "Transport"
+    }
+  },
+  {
+    "id": "case_08",
+    "tag": "missing_date",
+    "input": "Octopus Energy direct debit £112.00",
+    "expected": {
+      "merchant": "Octopus Energy",
+      "amount": 112.0,
+      "currency": "GBP",
+      "date": null,
+      "category": "Utilities"
+    }
+  },
+  {
+    "id": "case_09",
+    "tag": "currency_and_category",
+    "input": "Dinner with friends at Nando's Northampton, split bill came to €32.50 on 12 Dec 2026.",
+    "expected": {
+      "merchant": "Nando's",
+      "amount": 32.5,
+      "currency": "EUR",
+      "date": "2026-12-12",
+      "category": "Dining"
+    }
+  },
+  {
+    "id": "case_10",
+    "tag": "noisy_sms",
+    "input": "Your Amazon.co.uk order #204-8812391-4421 for USB-C Power Bank (Total: £39.99, incl. £0.00 delivery) was charged on 05-12-2026.",
+    "expected": {
+      "merchant": "Amazon",
+      "amount": 39.99,
+      "currency": "GBP",
+      "date": "2026-12-05",
+      "category": "Shopping"
+    }
+  }
+]
